@@ -5,7 +5,7 @@ A FastAPI service that stores customer account statements as PDF files and provi
 ## Features
 
 - **Upload** PDF statements with customer and date metadata
-- **Generate** 
+- **Generate** time-limited download URLs 
 - **Download** statements via secure tokens 
 - **List** all statements for a given customer
 
