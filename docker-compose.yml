@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "9000:8000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-capitec-secret-key}
+      - API_KEY=${API_KEY:-demo-api-key}
+      - TOKEN_EXPIRY_MINUTES=${TOKEN_EXPIRY_MINUTES:-5}
+      - STORAGE_PATH=/data/statements
+      - DATABASE_URL=sqlite:////data/statements.db
+    volumes:
+      - statement_data:/data
+
+volumes:
+  statement_data:
