@@ -43,7 +43,6 @@ def upload_statement(
     if not file.filename or not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are accepted") #TODO : not sure if other formats should be accepted , but i think a pdf should do, can always amend later
 
-# use a random name on disk so we never have to worry about filename collisions or dodgy characters in the original name
     stored_name = f"{uuid.uuid4().hex}.pdf"
     customer_dir = STORAGE_PATH / customer_id
     customer_dir.mkdir(parents=True, exist_ok=True)
@@ -103,7 +102,6 @@ def generate_link(
             "sub": stmt.customer_id,
             "sid": stmt.id,
             "exp": datetime.now(timezone.utc) + timedelta(minutes=TOKEN_EXPIRY_MINUTES),
-            # jti prevents the token from being predictable even if someone knows the customer_id + statement_id, making it as random as possible
             "jti": uuid.uuid4().hex,
         },
         SECRET_KEY,
@@ -138,7 +136,6 @@ def download_file(token: str, db: Session = Depends(get_db)):
 
     file_path = (STORAGE_PATH / stmt.customer_id / stmt.stored_filename).resolve()
 
-    # make sure the resolved path is still inside our storage directory this catches directory traversal if someone tampered with the db
     if not str(file_path).startswith(str(STORAGE_PATH.resolve())):
         log.warning("Blocked directory traversal attempt: %s", file_path)
         raise HTTPException(status_code=403, detail="Access denied")

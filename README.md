@@ -4,14 +4,7 @@ A FastAPI service that stores customer account statements as PDF files and provi
 
 ## Features
 
-- **Upload** PDF statements with customer and date metadata
-- **Generate** time-limited download URLs 
-- **Download** statements via secure tokens 
-- **List** all statements for a given customer
-- SQLite database for metadata storage
-- PDF files stored on disk via Docker volume
-- API key authentication for admin endpoints
-- Directory traversal protection
+Upload PDF statements per customer, generate time-limited download links (JWT-based), and list/download statements. Uses SQLite for metadata and stores files on disk via a Docker volume. Admin endpoints are gated behind an API key.
 
 ## Quick Start
 
@@ -75,14 +68,12 @@ or we can take the token from the link and paste it on the GET/download , it wil
 and if the 5 minutes has passed the link will expire 
 ![img_6.png](img_6.png)
 
-## Additional capabilities
-## Security
+## Security notes
 
-- **Signed tokens**: Download URLs use signed JWTs with expiration
-- **Time-limited access**: Tokens expire after the configured period (default 5 min)
-- **Directory traversal prevention**: File paths are resolved and validated against the storage root
-- **UUID filenames**: Uploaded files are stored with random UUIDs, original filenames are only in metadata
-- **API key gating**: Upload and link generation endpoints require authentication
+- Download URLs use signed JWTs that expire after 5 min (configurable)
+- Files are stored with random UUIDs on disk, original names only live in the DB
+- File paths are validated to prevent directory traversal
+- Upload and link generation require an API key
 
 
 
